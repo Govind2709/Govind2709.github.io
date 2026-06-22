@@ -1,606 +1,702 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Govind Saraswat — Applied AI Engineer</title>
-<meta name="description" content="Applied AI Engineer. I ship production LLM systems in regulated, high-stakes domains — embedded with the people who use them. Amazon-supervised research, IEEE-published. Available Sep 2026, UK, no sponsorship." />
+<title>Govind Saraswat · Applied AI Engineer</title>
+<meta name="description" content="Applied AI engineer. I ship production LLM systems in regulated, high-stakes domains, and I know exactly where they break. Amazon-supervised interpretability research, IEEE-published. Available Sep 2026, UK, no sponsorship." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#EFF1F4; --card:#FFFFFF; --card-2:#FAFBFC;
-    --ink:#11151C; --body:#454C59; --muted:#6F7787; --faint:#A1A8B4;
-    --line:#E4E6EB; --line-2:#D4D8DF;
-    --accent:#2A43FF; --accent-soft:rgba(42,67,255,.08); --accent-line:rgba(42,67,255,.26);
-    --hot:#FF512F; --go:#15B364;
-    --grad:linear-gradient(100deg,var(--accent),var(--hot));
-    --shadow:0 1px 2px rgba(17,21,28,.04),0 8px 24px rgba(17,21,28,.06);
-    --shadow-lg:0 2px 4px rgba(17,21,28,.05),0 22px 56px rgba(17,21,28,.12);
-    --maxw:1160px;
-    --display:"Bricolage Grotesque",system-ui,sans-serif;
-    --sans:"IBM Plex Sans",system-ui,sans-serif;
-    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --paper:#EAE7E0;
+    --paper-2:#E3E0D8;
+    --card:#F2F0EA;
+    --ink:#181712;
+    --body:#46443C;
+    --muted:#66645A;
+    --faint:#928F83;
+    --line:#D2CEC3;
+    --line-2:#C2BDB0;
+    --accent:#0E4D49;
+    --accent-ink:#0A3633;
+    --signal:#B6402A;
+
+    --display:"Archivo",system-ui,-apple-system,sans-serif;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+
+    --maxw:1080px;
+    --gutter:170px;
   }
-  [data-theme="dark"]{
-    --paper:#080A10; --card:#10141D; --card-2:#0C0F17;
-    --ink:#EAEDF3; --body:#BFC6D4; --muted:#8A93A6; --faint:#59627A;
-    --line:#1E2533; --line-2:#2A3344;
-    --accent:#6E8BFF; --accent-soft:rgba(110,139,255,.12); --accent-line:rgba(110,139,255,.34);
-    --hot:#FF7A5C; --go:#2DD17F;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.4);
-    --shadow-lg:0 2px 6px rgba(0,0,0,.5),0 26px 64px rgba(0,0,0,.55);
-  }
+
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .45s,color .45s}
-  a{color:inherit;text-decoration:none}
-  ::selection{background:var(--accent);color:#fff}
-  @media(hover:hover) and (pointer:fine){body{cursor:none}}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 30px}
-  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:.6em}
-  .eyebrow::before{content:"";width:20px;height:1px;background:var(--accent-line)}
-  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  body{
+    background:var(--paper);color:var(--body);
+    font-family:var(--serif);font-size:18px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  a{color:var(--accent);text-decoration:none}
+  ::selection{background:var(--ink);color:var(--paper)}
+  img{max-width:100%;display:block}
 
-  #prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:99;transition:width .1s linear}
-  #cursor{position:fixed;top:0;left:0;width:30px;height:30px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:90;transform:translate(-50%,-50%);transition:width .22s,height .22s,background-color .22s,border-color .22s,opacity .3s;opacity:0}
-  #cursor.big{width:58px;height:58px;background:var(--accent-soft);border-color:var(--accent-line)}
-  #dot{position:fixed;top:0;left:0;width:5px;height:5px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:91;transform:translate(-50%,-50%);opacity:0}
-  @media(hover:none),(pointer:coarse){#cursor,#dot{display:none}body{cursor:auto}}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
 
-  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--paper) 72%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
+  .mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em}
+  .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:.5em}
+  .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--faint)}
+  .tag.prod::before{background:var(--accent)}
+  .tag.research::before{background:var(--ink)}
+  .tag.pub::before{background:var(--signal)}
+  .tag.applied::before{background:var(--accent)}
+  .tag.nlp::before{background:var(--ink)}
+
+  /* ---------- top bar ---------- */
+  nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .25s}
   nav.scrolled{border-bottom:1px solid var(--line)}
-  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .nav-name{font-family:var(--display);font-weight:700;font-size:1.02rem;color:var(--ink)}
-  .nav-name b{color:var(--accent)}
-  .nav-right{display:flex;align-items:center;gap:22px}
-  .nav-links{display:flex;gap:22px;font-family:var(--mono);font-size:.8rem}
-  .nav-links a{color:var(--muted);transition:color .2s;position:relative}
-  .nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1.5px;background:var(--accent);transition:width .25s}
-  .nav-links a:hover{color:var(--ink)} .nav-links a:hover::after{width:100%}
-  @media(max-width:860px){.nav-links{display:none}}
-  .nav-cv{font-family:var(--mono);font-size:.78rem;padding:9px 15px;border-radius:9px;background:var(--ink);color:var(--paper);cursor:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-  .nav-cv:hover{background:var(--accent);color:#fff}
-  .toggle{width:38px;height:38px;border:1px solid var(--line-2);border-radius:10px;background:var(--card);color:var(--ink);cursor:none;display:grid;place-items:center;transition:all .2s}
-  .toggle:hover{border-color:var(--accent-line);color:var(--accent)} .toggle svg{width:16px;height:16px}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .nav-id{font-family:var(--display);font-weight:800;font-size:.98rem;letter-spacing:-.01em;color:var(--ink)}
+  .nav-id span{color:var(--accent)}
+  .nav-right{display:flex;align-items:center;gap:26px}
+  .nav-links{display:flex;gap:24px;font-family:var(--mono);font-size:.76rem;letter-spacing:.02em}
+  .nav-links a{color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  @media(max-width:720px){.nav-links{display:none}}
+  .nav-cv{font-family:var(--mono);font-size:.74rem;padding:7px 13px;border:1px solid var(--ink);color:var(--ink);transition:background .2s,color .2s}
+  .nav-cv:hover{background:var(--ink);color:var(--paper)}
 
-  .hero{position:relative;padding:52px 0 56px}
-  .hero-grid{display:grid;grid-template-columns:1.14fr .86fr;gap:54px;align-items:center}
-  @media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:34px}}
-  .pills{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px;opacity:0;animation:up .6s .1s forwards}
-  .pill{font-family:var(--mono);font-size:.74rem;padding:7px 13px;border-radius:100px;border:1px solid var(--line-2);background:var(--card);color:var(--body);display:inline-flex;align-items:center;gap:7px;box-shadow:var(--shadow)}
-  .pill.go{border-color:rgba(21,179,100,.4);color:var(--go);background:rgba(21,179,100,.07)}
-  .pill .d{width:7px;height:7px;border-radius:50%;background:var(--go);box-shadow:0 0 0 3px rgba(21,179,100,.18);animation:pulse 2.2s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-  h1{font-family:var(--display);font-weight:800;font-size:clamp(2.7rem,6.2vw,4.5rem);line-height:.98;letter-spacing:-.035em;color:var(--ink);margin-bottom:8px}
-  h1 .ln{display:block;overflow:hidden}
-  h1 .ln i{display:block;font-style:normal;transform:translateY(110%);animation:rise .9s .12s forwards cubic-bezier(.16,1,.3,1)}
-  @keyframes rise{to{transform:translateY(0)}}@keyframes up{to{opacity:1;transform:none}}
-  .role{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,3vw,2rem);letter-spacing:-.02em;line-height:1.1;margin-bottom:16px;opacity:0;animation:up .6s .4s forwards}
-  .tagline{font-size:1.12rem;color:var(--body);max-width:38ch;margin-bottom:18px;opacity:0;animation:up .6s .5s forwards}
-  .tagline b{color:var(--ink);font-weight:600}
-  .trust{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-bottom:26px;opacity:0;animation:up .6s .58s forwards;line-height:1.7}
-  .trust b{color:var(--ink);font-weight:500}
-  .cta-row{display:flex;flex-wrap:wrap;gap:11px;opacity:0;animation:up .6s .66s forwards}
-  .btn{font-family:var(--mono);font-size:.86rem;padding:13px 21px;border-radius:11px;border:1px solid var(--line-2);color:var(--ink);background:var(--card);transition:all .2s;display:inline-flex;align-items:center;gap:8px;cursor:none;box-shadow:var(--shadow)}
-  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--accent-line)}
-  .btn.primary{background:var(--grad);color:#fff;border-color:transparent;font-weight:500;box-shadow:0 8px 24px rgba(42,67,255,.32)}
-  .btn.primary:hover{filter:brightness(1.06);box-shadow:0 12px 32px rgba(42,67,255,.4)}
+  /* ---------- hero ---------- */
+  .hero{padding:66px 0 56px;position:relative}
+  .hero-status{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+  .h-line{overflow:hidden}
+  .h-line i{display:block;font-style:normal}
+  .reveal-up .h-line i{transform:translateY(110%);animation:rise .85s forwards cubic-bezier(.16,1,.3,1)}
+  .reveal-up .h-line:nth-child(2) i{animation-delay:.07s}
+  .reveal-up .h-line:nth-child(3) i{animation-delay:.14s}
+  @keyframes rise{to{transform:translateY(0)}}
+  h1{font-family:var(--display);font-weight:900;color:var(--ink);
+     font-size:clamp(2.05rem,5.2vw,3.7rem);line-height:1.02;letter-spacing:-.025em;
+     margin:38px 0 26px;max-width:17ch}
+  h1 em{font-style:normal;color:var(--signal)}
+  .lede{font-family:var(--serif);font-size:clamp(1.12rem,2vw,1.32rem);line-height:1.5;color:var(--body);max-width:60ch;margin-bottom:22px}
+  .lede b{color:var(--ink);font-weight:500}
+  .avail{font-family:var(--mono);font-size:.82rem;color:var(--accent-ink);margin-bottom:34px;display:flex;flex-wrap:wrap;gap:8px 0}
+  .avail .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:9px}
+  .avail .sep{color:var(--line-2);margin:0 12px}
 
-  .figure{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(16px);animation:up .9s .45s forwards}
-  .fig-canvas{position:relative;border-radius:11px;overflow:hidden;aspect-ratio:1/1;background:var(--card-2)}
-  #heat{width:100%;height:100%;display:block}
-  .fig-axis{position:absolute;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;pointer-events:none;z-index:2}
-  .fig-axis.x{bottom:8px;left:13px}.fig-axis.y{top:13px;left:8px;writing-mode:vertical-rl;transform:rotate(180deg)}
-  .fig-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:13px}
-  .fig-cap{font-family:var(--mono);font-size:.67rem;line-height:1.5;color:var(--muted);max-width:62%}
-  .fig-cap b{color:var(--ink);font-weight:500}
-  .cbar{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
-  .cbar .bar{width:100px;height:9px;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--card-2) 50%,var(--hot))}
-  .cbar .lbls{display:flex;justify-content:space-between;width:100px;font-family:var(--mono);font-size:.55rem;color:var(--faint)}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:54px}
+  .btn{font-family:var(--mono);font-size:.82rem;padding:12px 18px;border:1px solid var(--line-2);color:var(--ink);background:transparent;transition:border-color .2s,background .2s,color .2s;display:inline-flex;align-items:center;gap:8px}
+  .btn:hover{border-color:var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#F4F2EC}
+  .btn.primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
 
-  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;opacity:0;animation:up .6s .75s forwards}
-  @media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}}
-  .metric{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow);transition:all .25s;position:relative;overflow:hidden}
-  .metric::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--grad);opacity:0;transition:opacity .25s}
-  .metric:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)} .metric:hover::before{opacity:1}
-  .metric .m-num{font-family:var(--display);font-weight:800;font-size:1.85rem;letter-spacing:-.025em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:8px}
-  .metric .m-lbl{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;line-height:1.4}
+  .readout{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-2)}
+  @media(max-width:680px){.readout{grid-template-columns:repeat(2,1fr)}}
+  .fact{padding:20px 22px 20px 0;border-right:1px solid var(--line)}
+  .fact:nth-child(4n){border-right:none}
+  @media(max-width:680px){.fact:nth-child(2n){border-right:none}.fact{padding-right:18px}}
+  .fact .v{font-family:var(--display);font-weight:800;font-size:clamp(1.35rem,2.6vw,1.85rem);letter-spacing:-.02em;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+  .fact .k{font-family:var(--mono);font-size:.7rem;line-height:1.45;color:var(--muted);margin-top:9px}
 
-  section{padding:82px 0;border-top:1px solid var(--line)}
-  .sec-head{margin-bottom:40px}
-  .sec-head h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3.6vw,2.5rem);color:var(--ink);letter-spacing:-.03em;margin-top:14px}
-  .sec-head p{color:var(--muted);max-width:600px;margin-top:12px;font-size:1.04rem}
+  /* ---------- record grid ---------- */
+  section{padding:60px 0;border-top:1px solid var(--line-2)}
+  .rec{display:grid;grid-template-columns:var(--gutter) 1fr;gap:36px}
+  @media(max-width:760px){.rec{grid-template-columns:1fr;gap:14px}}
+  .rec-meta{font-family:var(--mono);font-size:.72rem;line-height:1.7;color:var(--muted)}
+  .rec-meta .num{color:var(--ink);font-weight:500}
+  .sec-h2{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,2.8vw,1.95rem);letter-spacing:-.02em;color:var(--ink);line-height:1.05;margin-bottom:14px}
+  .sec-intro{font-size:1.02rem;color:var(--body);max-width:58ch;margin-bottom:8px}
 
-  .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  @media(max-width:820px){.tri{grid-template-columns:1fr;gap:14px}}
-  .tcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow);transition:all .28s;position:relative;overflow:hidden}
-  .tcard::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s}
-  .tcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)} .tcard:hover::after{transform:scaleX(1)}
-  .tnum{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.14em;margin-bottom:18px}
-  .ticon{width:48px;height:48px;border-radius:13px;background:var(--accent-soft);border:1px solid var(--accent-line);display:grid;place-items:center;color:var(--accent);margin-bottom:18px}
-  .ticon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .tcard h3{font-family:var(--display);font-weight:700;font-size:1.32rem;color:var(--ink);letter-spacing:-.015em;margin-bottom:5px}
-  .tcard .tsub{font-family:var(--mono);font-size:.74rem;color:var(--accent);margin-bottom:14px}
-  .tcard p{font-size:.97rem;color:var(--body);line-height:1.62}
-  .tcard p b{color:var(--ink);font-weight:600}
+  /* operating model */
+  .ops{display:grid;gap:0;margin-top:6px}
+  .op{display:grid;grid-template-columns:30px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+  .op:first-child{border-top:none;padding-top:0}
+  .op .opn{font-family:var(--mono);font-size:.78rem;color:var(--accent);padding-top:4px}
+  .op h3{font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:-.01em;color:var(--ink);margin-bottom:2px}
+  .op .opl{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .op p{font-size:.98rem;color:var(--body);max-width:62ch}
 
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-  .filters button{font-family:var(--mono);font-size:.77rem;padding:9px 16px;border-radius:9px;border:1px solid var(--line-2);background:var(--card);color:var(--muted);cursor:none;transition:all .2s}
-  .filters button:hover{color:var(--ink);border-color:var(--accent-line)}
-  .filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  /* work entries */
+  .entry{display:grid;grid-template-columns:var(--gutter) 1fr;gap:36px;padding:30px 0;border-top:1px solid var(--line)}
+  .entry:first-of-type{border-top:none}
+  @media(max-width:760px){.entry{grid-template-columns:1fr;gap:13px;padding:26px 0}}
+  .entry-meta{font-family:var(--mono);font-size:.72rem;line-height:1.8;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+  .entry-meta .eid{color:var(--ink);font-weight:500;letter-spacing:.06em}
+  .entry-meta .eyr{color:var(--faint)}
+  @media(max-width:760px){.entry-meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 16px}}
+  .entry h3{font-family:var(--display);font-weight:700;font-size:clamp(1.18rem,2.4vw,1.5rem);letter-spacing:-.018em;color:var(--ink);line-height:1.12;margin-bottom:10px}
+  .entry .what{font-size:1.02rem;color:var(--body);margin-bottom:14px;max-width:64ch}
+  .entry .what b{color:var(--ink);font-weight:500}
+  .result{font-family:var(--mono);font-size:.8rem;line-height:1.6;color:var(--body);padding:11px 0 11px 16px;border-left:2px solid var(--accent);margin-bottom:14px}
+  .result b{color:var(--ink);font-weight:500}
+  .result.warn{border-left-color:var(--signal)}
+  .stack{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-bottom:12px;letter-spacing:.01em}
+  .elink{font-family:var(--mono);font-size:.76rem}
+  .elink a{border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);padding-bottom:1px}
+  .elink a:hover{border-bottom-color:var(--accent)}
+  .elink .priv{color:var(--faint)}
 
-  /* visual project grid */
-  .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  @media(max-width:760px){.work-grid{grid-template-columns:1fr}}
-  .proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s,border-color .3s;display:flex;flex-direction:column}
-  .proj:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--accent-line)}
-  .proj.hide{display:none}
-  .proj.feat{grid-column:1/-1}
-  .viz{position:relative;aspect-ratio:2/1;background:radial-gradient(130% 150% at 82% 8%,var(--accent-soft),var(--card-2));border-bottom:1px solid var(--line);overflow:hidden}
-  .proj.feat .viz{aspect-ratio:3.6/1}
-  @media(max-width:760px){.proj.feat .viz{aspect-ratio:2/1}}
-  .viz svg,.viz canvas{width:100%;height:100%;display:block}
-  .viz .sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.22) 50%,transparent 62%);transform:translateX(-130%);transition:transform .8s;pointer-events:none}
-  [data-theme="dark"] .viz .sheen{background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 50%,transparent 62%)}
-  .proj:hover .viz .sheen{transform:translateX(130%)}
-  .viz .s-a{stroke:var(--accent)}.viz .f-a{fill:var(--accent)}.viz .s-h{stroke:var(--hot)}.viz .f-h{fill:var(--hot)}
-  .viz .s-l{stroke:var(--line-2)}.viz .f-l{fill:var(--faint)}.viz .f-bg{fill:var(--card)}.viz .f-as{fill:var(--accent-soft)}
-  .viz .nf{fill:none}.viz .tx{font-family:var(--mono);font-size:11px}
-  .viz .node{transition:transform .4s}.proj:hover .viz .pop{animation:pop 1.6s ease-in-out infinite}
-  @keyframes pop{0%,100%{opacity:.55}50%{opacity:1}}
-  .pc{padding:24px}
-  .pc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
-  .tag{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:7px;border:1px solid var(--line-2);color:var(--muted);background:var(--card)}
-  .tag.research{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
-  .tag.published{color:var(--hot);border-color:rgba(255,81,47,.4);background:rgba(255,81,47,.08)}
-  .tag.prod{color:var(--go);border-color:rgba(21,179,100,.4);background:rgba(21,179,100,.07)}
-  .proj-when{font-family:var(--mono);font-size:.74rem;color:var(--faint)}
-  .pc h3{font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--ink);letter-spacing:-.015em;line-height:1.2;margin-bottom:7px}
-  .pc .one{font-size:.96rem;color:var(--body);margin-bottom:14px}
-  .pc .one b{color:var(--ink);font-weight:600}
-  .impact{font-size:.9rem;color:var(--ink);margin-bottom:14px;padding-left:13px;border-left:2px solid var(--hot)}
-  .impact b{font-weight:600}
-  .result{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--card-2);padding:12px 16px;margin-bottom:14px}
-  .result .r-num{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.12rem;font-variant-numeric:tabular-nums}
-  .result .r-txt{font-size:.83rem;color:var(--muted)}
-  .stk{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
-  .stk span{font-family:var(--mono);font-size:.71rem;color:var(--body);padding:4px 9px;border:1px solid var(--line);border-radius:7px;background:var(--card-2)}
-  .proj-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-family:var(--mono);font-size:.8rem}
-  .proj-links a{color:var(--accent);display:inline-flex;align-items:center;gap:5px;transition:opacity .2s;cursor:none}
-  .proj-links a:hover{opacity:.6} .proj-links .note{color:var(--faint);font-size:.76rem}
-  .feat-body{display:grid;grid-template-columns:1.3fr 1fr;gap:0}
-  @media(max-width:760px){.feat-body{grid-template-columns:1fr}}
+  /* figures + motion (purposeful only) */
+  .mark{margin:6px 0 16px;max-width:340px}
+  .mark svg{display:block;width:100%;height:auto}
+  .figcap{font-family:var(--mono);font-size:.66rem;color:var(--muted);margin:-6px 0 16px;max-width:340px;line-height:1.5}
+  /* bars grow */
+  .mark .bar{transform:scaleY(0);transform-box:fill-box;transform-origin:center bottom;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  .mark.in .bar{transform:scaleY(1)}
+  .mark.in .b2{transition-delay:.1s}.mark.in .b3{transition-delay:.2s}
+  .mark .blab{opacity:0;transition:opacity .4s ease}
+  .mark.in .blab{opacity:1;transition-delay:.55s}
+  /* line draws */
+  .mark .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.05s ease}
+  .mark.in .draw{stroke-dashoffset:0}
+  .mark .drop{opacity:0;transform-box:fill-box;transform-origin:center;transform:translateY(-7px);transition:opacity .4s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+  .mark.in .drop{opacity:1;transform:translateY(0);transition-delay:.9s}
+  /* staggered cells (heatmap + field grid) */
+  .mark .cell{opacity:0;transition:opacity .5s ease}
+  .mark.in .cell{opacity:1}
+  /* PDF -> building risk profile (EquiRisk), sequenced flow */
+  .mark.pipe{max-width:400px}
+  .mark .doc{opacity:0;transform:translateX(-12px);transform-box:fill-box;transition:opacity .5s ease,transform .55s cubic-bezier(.16,1,.3,1)}
+  .mark.in .doc{opacity:1;transform:translateX(0)}
+  .mark .flow-arrow{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s ease}
+  .mark.in .flow-arrow{stroke-dashoffset:0;transition-delay:.35s}
+  .mark .floor{opacity:0;transform:translateY(16px);transform-box:fill-box;transition:opacity .55s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+  .mark.in .floor{opacity:1;transform:translateY(0)}
+  .mark.in .f1{transition-delay:.5s}
+  .mark.in .f2{transition-delay:.62s}
+  .mark.in .f3{transition-delay:.74s}
+  .mark.in .f4{transition-delay:.86s}
+  .mark.in .f5{transition-delay:.98s}
+  .mark .roof{opacity:0;transition:opacity .5s ease}
+  .mark.in .roof{opacity:1;transition-delay:1.1s}
+  .mark .flag{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.5);transition:opacity .4s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+  .mark.in .flag{opacity:1;transform:scale(1);transition-delay:1.28s}
 
-  /* recognition */
-  .recog{display:flex;flex-wrap:wrap;gap:12px}
-  .rcard{flex:1 1 200px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);transition:all .25s}
-  .rcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--accent-line)}
-  .rcard .r-h{font-family:var(--display);font-weight:700;color:var(--ink);font-size:1.02rem;margin-bottom:3px}
-  .rcard .r-s{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
-
-  .xp{display:grid;grid-template-columns:150px 1fr;gap:32px;padding:30px 0;border-top:1px solid var(--line)}
-  @media(max-width:720px){.xp{grid-template-columns:1fr;gap:12px}}
-  .xp-when{font-family:var(--mono);font-size:.77rem;color:var(--faint)}
-  .xp h3{font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--ink);margin-bottom:4px;letter-spacing:-.01em}
-  .xp .org{font-family:var(--mono);font-size:.81rem;color:var(--accent);margin-bottom:13px}
+  /* experience: company names made loud */
+  .xp{display:grid;grid-template-columns:var(--gutter) 1fr;gap:36px;padding:30px 0;border-top:1px solid var(--line)}
+  .xp:first-of-type{border-top:none}
+  @media(max-width:760px){.xp{grid-template-columns:1fr;gap:14px}}
+  .xp-meta{font-family:var(--mono);font-size:.72rem;line-height:1.7;color:var(--muted);display:flex;flex-direction:column;gap:7px}
+  .xp-meta .eid{color:var(--ink);font-weight:500;letter-spacing:.06em}
+  .xp-meta .loc{color:var(--faint)}
+  @media(max-width:760px){.xp-meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px}}
+  .xp .company{font-family:var(--display);font-weight:800;font-size:clamp(1.55rem,3.4vw,2.15rem);letter-spacing:-.025em;color:var(--ink);line-height:1;margin-bottom:8px}
+  .xp .role{font-family:var(--mono);font-size:.78rem;color:var(--accent);line-height:1.5;margin-bottom:16px}
   .xp ul{list-style:none}
-  .xp li{position:relative;padding-left:19px;margin-bottom:10px;font-size:.97rem;color:var(--body)}
-  .xp li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-  .xp li.key{color:var(--ink)} .xp li.key::before{background:var(--hot);box-shadow:0 0 0 3px rgba(255,81,47,.15)}
+  .xp li{position:relative;padding-left:18px;margin-bottom:9px;font-size:.99rem;color:var(--body)}
+  .xp li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--line-2)}
+  .xp li.key::before{background:var(--accent)}
+  .xp li b{color:var(--ink);font-weight:500}
 
-  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  @media(max-width:780px){.skill-grid{grid-template-columns:1fr}}
-  .skill-col{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:24px;box-shadow:var(--shadow)}
-  .skill-col h4{font-family:var(--mono);font-size:.73rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px;color:var(--accent)}
-  .skill-col.t2 h4{color:var(--ink)}.skill-col.t3 h4{color:var(--faint)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chips span{font-family:var(--mono);font-size:.78rem;color:var(--body);padding:6px 11px;background:var(--card-2);border:1px solid var(--line);border-radius:8px;transition:all .2s}
-  .chips span:hover{border-color:var(--accent-line);color:var(--ink);transform:translateY(-2px)}
+  /* toolkit */
+  .kit{display:grid;gap:0}
+  .kit-row{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--line)}
+  .kit-row:first-child{border-top:none}
+  @media(max-width:560px){.kit-row{grid-template-columns:1fr;gap:6px}}
+  .kit-row .lab{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-top:3px}
+  .kit-row .vals{font-family:var(--mono);font-size:.84rem;line-height:1.85;color:var(--body)}
 
-  .contact{text-align:center;padding:96px 0}
-  .contact h2{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,5.5vw,3.6rem);color:var(--ink);letter-spacing:-.03em;margin:16px 0 14px;line-height:1.05}
-  .contact h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .contact p{color:var(--muted);max-width:520px;margin:0 auto 30px}
-  .contact .cta-row{justify-content:center;animation:none;opacity:1}
+  /* contact */
+  .contact{padding:78px 0 70px}
+  .contact h2{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,4.4vw,3rem);letter-spacing:-.025em;color:var(--ink);line-height:1.04;margin-bottom:18px;max-width:18ch}
+  .contact h2 em{font-style:normal;color:var(--accent)}
+  .contact p{font-size:1.06rem;color:var(--body);max-width:56ch;margin-bottom:28px}
 
-  footer{border-top:1px solid var(--line);padding:28px 0}
-  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:0 30px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.75rem;color:var(--faint)}
-  .foot-inner a{color:var(--muted)}.foot-inner a:hover{color:var(--ink)}
+  footer{border-top:1px solid var(--line-2);padding:24px 0 40px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:.72rem;color:var(--faint)}
+  .foot a{color:var(--muted)}
+  .foot a:hover{color:var(--ink)}
 
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-  .reveal[data-d="1"]{transition-delay:.08s}.reveal[data-d="2"]{transition-delay:.16s}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}.reveal{opacity:1;transform:none}h1 .ln i{transform:none}html{scroll-behavior:auto}}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal-up .h-line i{transform:none}
+    .mark .bar{transform:scaleY(1)!important}
+    .mark .blab{opacity:1!important}
+    .mark .draw{stroke-dashoffset:0!important}
+    .mark .drop{opacity:1!important;transform:none!important}
+    .mark .cell{opacity:1!important}
+    .mark .doc{opacity:1!important;transform:none!important}
+    .mark .flow-arrow{stroke-dashoffset:0!important}
+    .mark .floor{opacity:1!important;transform:none!important}
+    .mark .roof{opacity:1!important}
+    .mark .flag{opacity:1!important;transform:none!important}
+  }
 </style>
 </head>
 <body>
-<div id="prog"></div>
-<div id="cursor"></div><div id="dot"></div>
 
 <nav id="nav">
   <div class="nav-inner">
-    <div class="nav-name">Govind <b>Saraswat</b></div>
+    <div class="nav-id">Govind <span>Saraswat</span></div>
     <div class="nav-right">
-      <div class="nav-links"><a href="#approach">Approach</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Toolkit</a></div>
-      <button class="toggle" id="themeBtn" data-c aria-label="Toggle theme"></button>
-      <a class="nav-cv" data-c href="Govind_Saraswat_CV.pdf" download>↓ CV</a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cv" href="Govind_Saraswat_CV.pdf" download>↓ CV</a>
     </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="pills">
-          <span class="pill go"><span class="d"></span>Available Sep 2026</span>
-          <span class="pill">UK · no sponsorship needed</span>
-          <span class="pill">Open to relocation</span>
-        </div>
-        <h1><span class="ln"><i>Govind Saraswat</i></span></h1>
-        <div class="role grad">Applied AI Engineer</div>
-        <p class="tagline">I ship <b>production LLM systems</b> in regulated, high-stakes domains — embedded with <b>the people who use them</b>.</p>
-        <div class="trust">Research co-supervised by <b>Amazon</b> · <b>IEEE</b>-published · MSc Data Science, <b>University of Edinburgh</b></div>
-        <div class="cta-row">
-          <a class="btn primary" data-c href="Govind_Saraswat_CV.pdf" download>↓ Download CV</a>
-          <a class="btn" data-c href="#work">View work →</a>
-          <a class="btn" data-c href="mailto:saraswatgovind27@gmail.com">Email</a>
-        </div>
-      </div>
-
-      <figure class="figure" id="fig">
-        <div class="fig-canvas">
-          <canvas id="heat"></canvas>
-          <span class="fig-axis x">attention heads →</span>
-          <span class="fig-axis y">layers →</span>
-        </div>
-        <div class="fig-foot">
-          <figcaption class="fig-cap"><b>Fig.1 — Where a model's behaviour shifts.</b> Move across to patch activations.</figcaption>
-          <div class="cbar"><div class="bar"></div><div class="lbls"><span>suppress</span><span>amplify</span></div></div>
-        </div>
-      </figure>
+    <div class="hero-status">
+      <span class="kicker">Govind Saraswat · Applied AI Engineer</span>
+      <span class="kicker">London, UK · Portfolio 2026</span>
     </div>
 
-    <div class="metrics">
-      <div class="metric"><div class="m-num">£5.8B+</div><div class="m-lbl">Insured value, in production</div></div>
-      <div class="metric"><div class="m-num">50+</div><div class="m-lbl">Risk fields automated from manual review</div></div>
-      <div class="metric"><div class="m-num">Amazon</div><div class="m-lbl">Co-supervised research</div></div>
-      <div class="metric"><div class="m-num">IEEE</div><div class="m-lbl">Published first author</div></div>
+    <h1 class="reveal-up">
+      <span class="h-line"><i>I ship production LLM</i></span>
+      <span class="h-line"><i>systems in regulated domains.</i></span>
+      <span class="h-line"><i>And I know exactly <em>where they break.</em></i></span>
+    </h1>
+
+    <p class="lede">Applied AI engineer with <b>2+ years shipping software to production</b>. Currently the sole AI engineer at an insurtech startup and an MSc Data Science candidate at the <b>University of Edinburgh</b>, with <b>Amazon co-supervised</b> interpretability research and a first-author <b>IEEE</b> publication.</p>
+
+    <p class="avail"><span><span class="dot"></span>Available September 2026</span><span class="sep">·</span><span>UK, no sponsorship needed</span><span class="sep">·</span><span>Open to relocation</span></p>
+
+    <div class="cta">
+      <a class="btn primary" href="Govind_Saraswat_CV.pdf" download>↓ Download CV</a>
+      <a class="btn" href="#work">View work</a>
+      <a class="btn" href="mailto:saraswatgovind27@gmail.com">Email</a>
+      <a class="btn" href="https://www.linkedin.com/in/govind-saraswat-7001841aa" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <div class="readout">
+      <div class="fact"><div class="v">£5.8B+</div><div class="k">insured value live<br>in production</div></div>
+      <div class="fact"><div class="v">30,000+</div><div class="k">property records<br>enriched &amp; classified</div></div>
+      <div class="fact"><div class="v">Amazon</div><div class="k">co-supervised<br>research</div></div>
+      <div class="fact"><div class="v">IEEE</div><div class="k">first-author<br>publication, 2023</div></div>
     </div>
   </div>
 </header>
 
+<!-- OPERATING MODEL -->
 <section id="approach">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">How I work</span>
-      <h2>The rare combination AI teams actually need.</h2>
-      <p>Most AI hires can build a model or talk to a customer. As a Founding AI Engineer I do both, and I bring depth in how models behave under pressure — exactly what frontier labs and regulated finance both require.</p>
-    </div>
-    <div class="tri">
-      <div class="tcard reveal">
-        <div class="tnum">01</div>
-        <div class="ticon"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-        <h3>Build</h3>
-        <div class="tsub">Production AI engineering</div>
-        <p>Agentic LLM pipelines, RAG, AWS Bedrock, FastAPI microservices and a medallion data platform — backed by <b>years of release-engineering discipline</b> most ML hires don't have. I ship to production and keep it running.</p>
-      </div>
-      <div class="tcard reveal" data-d="1">
-        <div class="tnum">02</div>
-        <div class="ticon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <h3>Translate</h3>
-        <div class="tsub">Client &amp; business facing</div>
-        <p>Forward-deployed by default. At EquiRisk I sit with <b>underwriters and compliance officers</b>, turning messy domain and regulatory requirements into specs a model can execute reliably. I speak the customer's language, not just Python.</p>
-      </div>
-      <div class="tcard reveal" data-d="2">
-        <div class="tnum">03</div>
-        <div class="ticon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <h3>De-risk</h3>
-        <div class="tsub">Model behaviour &amp; trust</div>
-        <p>I know how models fail. My <b>Amazon-supervised interpretability research</b> traces failures to the exact layers and attention heads responsible — the robustness rigour regulated finance and AI safety teams both demand.</p>
+    <div class="rec">
+      <div class="rec-meta"><span class="num">&sect; 00</span><br>Operating model<br>build · translate · de-risk</div>
+      <div>
+        <h2 class="sec-h2">Three things in one engineer.</h2>
+        <p class="sec-intro">Most AI hires can build a model or talk to a customer. I do both, and I bring depth in how models behave under pressure, which is exactly what regulated finance and frontier-safety teams both ask for.</p>
+        <div class="ops">
+          <div class="op">
+            <div class="opn">01</div>
+            <div>
+              <h3>Build</h3>
+              <div class="opl">Production AI engineering</div>
+              <p>Agentic LLM pipelines, RAG, AWS Bedrock, FastAPI microservices and a medallion data platform, backed by two years of release-engineering discipline. I put systems into production and keep them running.</p>
+            </div>
+          </div>
+          <div class="op">
+            <div class="opn">02</div>
+            <div>
+              <h3>Translate</h3>
+              <div class="opl">Forward-deployed by default</div>
+              <p>At EquiRisk I sit with underwriters and compliance officers, turning messy domain and regulatory requirements into specifications a model can execute reliably. I own the requirement, not just the code.</p>
+            </div>
+          </div>
+          <div class="op">
+            <div class="opn">03</div>
+            <div>
+              <h3>De-risk</h3>
+              <div class="opl">Model behaviour &amp; trust</div>
+              <p>I know how models fail. My Amazon-supervised research traces failures to the exact layers and attention heads responsible. That robustness rigour is what regulated finance and AI-safety teams both demand.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- SELECTED WORK -->
 <section id="work">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Selected Work</span>
-      <h2>Built, shipped, and measured.</h2>
-      <p>Filter by type. Each project leads with the outcome — and a look at what it actually is.</p>
-    </div>
-    <div class="filters reveal" id="filters">
-      <button class="on" data-c data-f="all">All</button>
-      <button data-c data-f="production">Production</button>
-      <button data-c data-f="research">Research</button>
-      <button data-c data-f="nlp">NLP</button>
+    <div class="rec" style="margin-bottom:8px">
+      <div class="rec-meta"><span class="num">&sect; 01</span><br>Selected work<br>outcome first</div>
+      <div>
+        <h2 class="sec-h2">Built, shipped, and measured.</h2>
+        <p class="sec-intro">Each entry leads with what it changed, then what it is. The numbers are real and traceable.</p>
+      </div>
     </div>
 
-    <div class="work-grid">
-
-      <article class="proj feat reveal" data-cat="production">
-        <div class="feat-body">
-          <div class="viz">
-            <div class="sheen"></div>
-            <svg viewBox="0 0 760 210" preserveAspectRatio="xMidYMid meet">
-              <rect x="64" y="50" width="120" height="120" rx="10" class="f-bg s-l nf" stroke-width="2"/>
-              <rect x="84" y="72" width="80" height="7" rx="3.5" class="f-l"/><rect x="84" y="90" width="64" height="7" rx="3.5" class="f-l"/>
-              <rect x="84" y="108" width="80" height="7" rx="3.5" class="f-l"/><rect x="84" y="126" width="50" height="7" rx="3.5" class="f-l"/>
-              <circle cx="218" cy="110" r="5" class="f-a pop"/><circle cx="244" cy="110" r="5" class="f-a pop"/><circle cx="270" cy="110" r="5" class="f-a pop"/>
-              <rect x="320" y="48" width="378" height="120" rx="12" class="f-bg s-l nf" stroke-width="1.5"/>
-              <rect x="340" y="66" width="150" height="20" rx="6" class="f-as"/><rect x="500" y="66" width="86" height="20" rx="6" class="f-a"/><rect x="596" y="66" width="86" height="20" rx="6" class="f-h"/>
-              <rect x="340" y="98" width="150" height="20" rx="6" class="f-as"/><rect x="500" y="98" width="120" height="20" rx="6" class="f-a"/><rect x="630" y="98" width="52" height="20" rx="6" class="f-as"/>
-              <rect x="340" y="130" width="150" height="20" rx="6" class="f-as"/><rect x="500" y="130" width="64" height="20" rx="6" class="f-h"/><rect x="574" y="130" width="108" height="20" rx="6" class="f-a"/>
-              <text x="340" y="40" class="tx f-l">50+ structured risk fields</text>
-            </svg>
-          </div>
-          <div class="pc">
-            <div class="pc-top"><span class="tag prod">Production</span><span class="proj-when">2025 — now</span></div>
-            <h3>Agentic LLM Risk-Assessment Platform</h3>
-            <p class="one">Document-understanding platform at <b>EquiRisk AI</b> that turns regulatory PDFs into audit-ready risk data, built with underwriters and compliance.</p>
-            <div class="impact"><b>Outcome:</b> days of manual underwriter review → minutes of automated, audit-ready classification.</div>
-            <div class="result"><span class="r-num">£5.8B+ · 30k records</span><span class="r-txt">zero capital loss across 8+ formats</span></div>
-            <div class="stk"><span>AWS Bedrock</span><span>LangGraph</span><span>RAG</span><span>FastAPI</span><span>PostgreSQL</span></div>
-            <div class="proj-links"><span class="note">Private · architecture walkthrough on request</span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj reveal" data-cat="research nlp">
-        <div class="viz">
-          <div class="sheen"></div>
-          <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
-            <line x1="120" y1="58" x2="200" y2="58" class="s-l nf" stroke-width="1.4"/><line x1="120" y1="100" x2="200" y2="100" class="s-l nf" stroke-width="1.4"/>
-            <line x1="120" y1="142" x2="200" y2="142" class="s-l nf" stroke-width="1.4"/><line x1="200" y1="58" x2="280" y2="100" class="s-l nf" stroke-width="1.4"/>
-            <line x1="200" y1="142" x2="280" y2="100" class="s-l nf" stroke-width="1.4"/>
-            <line x1="120" y1="58" x2="200" y2="100" class="s-h nf pop" stroke-width="2.6"/><line x1="200" y1="100" x2="280" y2="100" class="s-h nf pop" stroke-width="2.6"/>
-            <circle cx="120" cy="58" r="13" class="f-h"/><circle cx="120" cy="100" r="11" class="f-bg s-a nf"/><circle cx="120" cy="142" r="11" class="f-bg s-a nf"/>
-            <circle cx="200" cy="58" r="11" class="f-bg s-a nf"/><circle cx="200" cy="100" r="13" class="f-h"/><circle cx="200" cy="142" r="11" class="f-bg s-a nf"/>
-            <circle cx="280" cy="100" r="13" class="f-h"/>
-            <text x="120" y="178" class="tx f-l">layer 1</text><text x="186" y="178" class="tx f-l">layer 6</text><text x="262" y="178" class="tx f-l">output</text>
+    <!-- W-01 EquiRisk -->
+    <article class="entry">
+      <div class="entry-meta">
+        <span class="eid">W-01</span>
+        <span class="tag prod">Production</span>
+        <span class="eyr">EquiRisk · 2025 &rarr;</span>
+      </div>
+      <div>
+        <h3>Regulatory PDFs &rarr; audit-ready risk data, in production.</h3>
+        <p class="what">A document-understanding platform for UK social-housing underwriters that turns fire-safety compliance documents (FRA / FRAEW) into <b>50+ structured risk fields</b>, replacing days of manual underwriter review with automated RAG classification.</p>
+        <div class="mark pipe" aria-hidden="true">
+          <svg viewBox="0 0 400 156" role="img">
+            <!-- regulatory PDF in -->
+            <g class="doc">
+              <polygon points="18,32 70,32 84,46 84,122 18,122" fill="#F2F0EA" stroke="#C2BDB0" stroke-width="1.2"/>
+              <polygon points="70,32 84,46 70,46" fill="#DCD8CD" stroke="#C2BDB0" stroke-width="1.2"/>
+              <rect x="27" y="56" width="46" height="4" rx="2" fill="#C9C4B8"/>
+              <rect x="27" y="66" width="38" height="4" rx="2" fill="#C9C4B8"/>
+              <rect x="27" y="76" width="46" height="4" rx="2" fill="#C9C4B8"/>
+              <rect x="27" y="86" width="30" height="4" rx="2" fill="#C9C4B8"/>
+              <rect x="27" y="102" width="26" height="11" rx="1.5" fill="#B6402A"/>
+              <text x="40" y="111" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#F4F2EC">PDF</text>
+            </g>
+            <!-- flow -->
+            <path class="flow-arrow" pathLength="1" d="M94 78 L150 78 M142 72 L151 78 L142 84" fill="none" stroke="#0E4D49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- building risk profile out -->
+            <line x1="170" y1="129" x2="330" y2="129" stroke="#C2BDB0" stroke-width="1.4"/>
+            <g class="floor f1">
+              <rect x="192" y="109" width="116" height="19" fill="#E1DDD3" stroke="#C2BDB0" stroke-width="1"/>
+              <rect x="211" y="114" width="18" height="9" fill="#0E4D49"/>
+              <rect x="241" y="112" width="18" height="16" fill="#0A3633"/>
+              <rect x="271" y="114" width="18" height="9" fill="#0E4D49"/>
+            </g>
+            <g class="floor f2">
+              <rect x="192" y="90" width="116" height="19" fill="#E1DDD3" stroke="#C2BDB0" stroke-width="1"/>
+              <rect x="211" y="95" width="18" height="9" fill="#0E4D49"/>
+              <rect x="241" y="95" width="18" height="9" fill="#0E4D49"/>
+              <rect x="271" y="95" width="18" height="9" fill="#0E4D49"/>
+            </g>
+            <g class="floor f3">
+              <rect x="192" y="71" width="116" height="19" fill="#E1DDD3" stroke="#C2BDB0" stroke-width="1"/>
+              <rect x="211" y="76" width="18" height="9" fill="#0E4D49"/>
+              <rect x="241" y="76" width="18" height="9" fill="#2B7A74"/>
+              <rect x="271" y="76" width="18" height="9" fill="#0E4D49"/>
+            </g>
+            <g class="floor f4">
+              <rect x="192" y="52" width="116" height="19" fill="#E1DDD3" stroke="#C2BDB0" stroke-width="1"/>
+              <rect x="211" y="57" width="18" height="9" fill="#0E4D49"/>
+              <rect x="241" y="57" width="18" height="9" fill="#B6402A"/>
+              <rect x="271" y="57" width="18" height="9" fill="#0E4D49"/>
+            </g>
+            <g class="floor f5">
+              <rect x="192" y="33" width="116" height="19" fill="#E1DDD3" stroke="#C2BDB0" stroke-width="1"/>
+              <rect x="211" y="38" width="18" height="9" fill="#0E4D49"/>
+              <rect x="241" y="38" width="18" height="9" fill="#0E4D49"/>
+              <rect x="271" y="38" width="18" height="9" fill="#2B7A74"/>
+            </g>
+            <rect class="roof" x="187" y="27" width="126" height="6" fill="#D6D1C5" stroke="#C2BDB0" stroke-width="1"/>
+            <g class="flag">
+              <rect x="237" y="54" width="26" height="15" fill="none" stroke="#B6402A" stroke-width="1.6" rx="1.5"/>
+              <line x1="263" y1="61" x2="286" y2="61" stroke="#B6402A" stroke-width="1.1"/>
+              <text x="290" y="64" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#B6402A">flagged</text>
+            </g>
           </svg>
         </div>
-        <div class="pc">
-          <div class="pc-top"><span class="tag research">Research</span><span class="proj-when">2025 — 2026</span></div>
-          <h3>Why Classifiers Fail Under Adversarial Pressure</h3>
-          <p class="one">Amazon co-supervised dissertation locating the exact <b>circuits</b> that cause classifiers to break under LLM-driven manipulation.</p>
-          <div class="impact"><b>Why it matters:</b> the robustness question regulated lenders and AI safety teams both must answer.</div>
-          <div class="result"><span class="r-num">~30k · 12 conditions</span><span class="r-txt">5 interpretability lenses combined</span></div>
-          <div class="stk"><span>PyTorch</span><span>RoBERTa</span><span>Activation patching</span><span>Mech. interp.</span></div>
-          <div class="proj-links"><span class="note">Writeup on request</span></div>
-        </div>
-      </article>
+        <p class="figcap">A regulatory PDF in; an audit-ready building risk profile out, with one item flagged.</p>
+        <div class="result"><b>£5.8B+</b> insured value live · <b>30,000+</b> records enriched (OS Places · EPC · NGD) · <b>zero capital loss</b> across 8+ ingestion formats.</div>
+        <p class="stack">AWS Bedrock (Claude) · LangGraph · RAG · FastAPI · PostgreSQL · S3 medallion (Bronze&rarr;Gold) · REST</p>
+        <p class="elink"><span class="priv">Private client system. Architecture walkthrough on request.</span></p>
+      </div>
+    </article>
 
-      <article class="proj reveal" data-cat="research nlp">
-        <div class="viz"><div class="sheen"></div><canvas id="grpoChart"></canvas></div>
-        <div class="pc">
-          <div class="pc-top"><span class="tag research">Research · RL</span><span class="proj-when">2026</span></div>
-          <h3>Turning a 0.5B Model Into a Reasoner</h3>
-          <p class="one">Fine-tuned tiny Qwen-2.5 into a real reasoner with <b>GRPO + verifiable rewards</b>. Hover the chart for each stage.</p>
-          <div class="impact"><b>Why it matters:</b> 3.7× gain on a small model — deployable, cost-efficient AI.</div>
-          <div class="stk"><span>GRPO</span><span>PEFT / LoRA</span><span>PyTorch</span><span>HF Transformers</span></div>
-          <div class="proj-links"><a data-c href="https://github.com/Govind2709/llm_mathematical_reasoning_COT" target="_blank" rel="noopener">View code ↗</a></div>
+    <!-- W-02 Dissertation -->
+    <article class="entry">
+      <div class="entry-meta">
+        <span class="eid">W-02</span>
+        <span class="tag research">Research</span>
+        <span class="eyr">MSc · 2025/26</span>
+      </div>
+      <div>
+        <h3>Locating the exact circuits where text classifiers break under attack.</h3>
+        <p class="what">MSc dissertation, <b>co-supervised with Amazon</b>: a mechanistic-interpretability study of hiring-fairness classifiers under LLM-driven adversarial manipulation. First combined application of five interpretability lenses to text classifiers under manipulation, producing a ranked manipulation vocabulary and a causal circuit map for robust classifier design.</p>
+        <div class="mark heat" aria-hidden="true">
+          <svg id="heat-svg" role="img"></svg>
         </div>
-      </article>
+        <p class="figcap">Schematic: attention-head (x) &times; layer (y) sensitivity. The clay cell marks the head that drives the score shift.</p>
+        <div class="result"><b>~30,000</b> samples · <b>12</b> manipulation conditions · <b>5</b> lenses: causal activation patching, linear probing, attention-head JSD sensitivity, CKA layer similarity, differential Integrated Gradients.</div>
+        <p class="stack">PyTorch · RoBERTa · TransformerLens-style patching · targeting ACL Findings / AIES</p>
+        <p class="elink"><span class="priv">Writeup available on request.</span></p>
+      </div>
+    </article>
 
-      <article class="proj reveal" data-cat="research production">
-        <div class="viz">
-          <div class="sheen"></div>
-          <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
-            <rect x="206" y="34" width="64" height="132" class="f-h" opacity="0.09"/>
-            <line x1="40" y1="166" x2="360" y2="166" class="s-l nf" stroke-width="1.2"/>
-            <polyline points="44,150 86,120 128,96 178,78 210,150 240,138 278,120 320,108 358,98" class="s-a nf" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-            <circle cx="210" cy="150" r="6" class="f-h pop"/>
-            <text x="208" y="26" class="tx f-l">stress regime</text>
+    <!-- W-03 Math reasoning -->
+    <article class="entry">
+      <div class="entry-meta">
+        <span class="eid">W-03</span>
+        <span class="tag research">Research · RL</span>
+        <span class="eyr">2026</span>
+      </div>
+      <div>
+        <h3>Turning a 0.5B model into a reasoner, then catching it cheat.</h3>
+        <p class="what">Fine-tuned Qwen-2.5-0.5B into a genuine math reasoner via SFT, then aligned it with <b>GRPO and verifiable rewards</b> (the technique behind DeepSeek-R1). The interesting result wasn't the score. It was diagnosing a textbook case of <b>reward hacking</b>, then redesigning the reward landscape so honest reasoning became the only winning strategy.</p>
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 320 96" role="img">
+            <line x1="40" y1="78" x2="312" y2="78" stroke="#C2BDB0" stroke-width="1"/>
+            <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#66645A">
+              <text x="32" y="20" text-anchor="end">50%</text>
+              <text x="32" y="81" text-anchor="end">0</text>
+            </g>
+            <rect class="bar b1" x="56" y="58.4" width="58" height="19.6" fill="#C9C4B8"/>
+            <rect class="bar b2" x="132" y="22.5" width="58" height="55.5" fill="#0E4D49"/>
+            <rect class="bar b3" x="208" y="17.6" width="58" height="60.4" fill="#0A3633"/>
+            <g class="blab" font-family="Archivo, sans-serif" font-weight="800" font-size="13" fill="#181712" text-anchor="middle">
+              <text x="85" y="52">12%</text>
+              <text x="161" y="16">34%</text>
+              <text x="237" y="11">37%</text>
+            </g>
+            <g font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#66645A" text-anchor="middle">
+              <text x="85" y="92">base</text>
+              <text x="161" y="92">+SFT</text>
+              <text x="237" y="92">+GRPO</text>
+            </g>
           </svg>
         </div>
-        <div class="pc">
-          <div class="pc-top"><span class="tag research">Applied</span><span class="proj-when">2025 — 2026</span></div>
-          <h3>Market Stress Signals & Return Forecasting</h3>
-          <p class="one">Benchmarked deep and classical models to quantify exactly <b>when forecasts break</b> under market stress.</p>
-          <div class="impact"><b>Why it matters:</b> the failure-mode awareness a fintech risk desk needs.</div>
-          <div class="result"><span class="r-num">−16.87pp</span><span class="r-txt">Transformer drop under stress, measured</span></div>
-          <div class="stk"><span>BiLSTM</span><span>Transformer</span><span>ARIMA-GARCH</span><span>Granger causality</span></div>
-          <div class="proj-links"><span class="note">Report on request</span></div>
-        </div>
-      </article>
+        <div class="result"><b>12% &rarr; 34%</b> via SFT on GSM8K · GRPO with a redesigned, hacking-resistant reward · Shapley analysis of a 4-stage CoMAT prompting pipeline (best step &ne; first step).</div>
+        <p class="stack">GRPO · PEFT / LoRA · PyTorch · HF Transformers · Weights &amp; Biases</p>
+        <p class="elink"><a href="https://github.com/Govind2709/llm_mathematical_reasoning_COT" target="_blank" rel="noopener">View code &nearr;</a></p>
+      </div>
+    </article>
 
-      <article class="proj reveal" data-cat="research nlp">
-        <div class="viz">
-          <div class="sheen"></div>
-          <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
-            <path d="M104 56 C200 56 200 100 296 100" class="s-a nf" stroke-width="2"/>
-            <path d="M104 100 C200 100 200 100 296 100" class="s-a nf" stroke-width="2"/>
-            <path d="M104 144 C200 144 200 100 296 100" class="s-a nf" stroke-width="2"/>
-            <circle cx="84" cy="56" r="20" class="f-as s-a nf"/><circle cx="84" cy="100" r="20" class="f-as s-a nf"/><circle cx="84" cy="144" r="20" class="f-as s-a nf"/>
-            <text x="84" y="61" text-anchor="middle" class="tx f-a">T</text><text x="84" y="105" text-anchor="middle" class="tx f-a">A</text><text x="84" y="149" text-anchor="middle" class="tx f-a">V</text>
-            <circle cx="316" cy="100" r="28" class="f-a pop"/><text x="316" y="104" text-anchor="middle" class="tx f-bg">fuse</text>
+    <!-- W-04 Multimodal depression -->
+    <article class="entry">
+      <div class="entry-meta">
+        <span class="eid">W-04</span>
+        <span class="tag pub">IEEE · Published</span>
+        <span class="eyr">2023</span>
+      </div>
+      <div>
+        <h3>Fusing text, audio and video into one classifier.</h3>
+        <p class="what">A tri-modal pipeline integrating textual (Word2Vec, TF-IDF), auditory (MFCC) and visual (CNN) signals for depression detection. It became my <b>first-author IEEE publication</b>.</p>
+        <div class="result"><b>92% accuracy</b> with an LSTM + Naïve-Bayes ensemble over fused tri-modal features.</div>
+        <p class="stack">TensorFlow · LSTM · CNN · MFCC · Word2Vec</p>
+        <p class="elink"><span class="priv">IEEE Xplore link on request.</span></p>
+      </div>
+    </article>
+
+    <!-- W-05 Financial risk -->
+    <article class="entry">
+      <div class="entry-meta">
+        <span class="eid">W-05</span>
+        <span class="tag applied">Applied</span>
+        <span class="eyr">2025/26</span>
+      </div>
+      <div>
+        <h3>Measuring exactly when forecasts break under market stress.</h3>
+        <p class="what">Benchmarked deep and classical models on 4,400+ daily observations to quantify the failure mode a fintech risk desk actually cares about: how much accuracy collapses when the regime turns.</p>
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 320 96" role="img">
+            <rect x="150" y="10" width="58" height="70" fill="#B6402A" opacity="0.08"/>
+            <line x1="20" y1="80" x2="312" y2="80" stroke="#C2BDB0" stroke-width="1"/>
+            <polyline class="draw" pathLength="1" points="24,66 60,52 96,40 132,30 158,68 188,60 224,50 260,44 300,38"
+              fill="none" stroke="#0E4D49" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle class="drop" cx="158" cy="68" r="4.5" fill="#B6402A"/>
+            <g font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#66645A">
+              <text x="150" y="9">stress regime</text>
+              <text class="blab" x="168" y="64" fill="#B6402A">&minus;16.87pp</text>
+            </g>
           </svg>
         </div>
-        <div class="pc">
-          <div class="pc-top"><span class="tag published">IEEE 2023</span><span class="proj-when">Published</span></div>
-          <h3>Multimodal Depression Detection</h3>
-          <p class="one">Tri-modal pipeline fusing <b>text, audio and visual</b> signals into one classifier. First-author IEEE publication.</p>
-          <div class="result"><span class="r-num">92% accuracy</span><span class="r-txt">fused tri-modal pipeline</span></div>
-          <div class="stk"><span>TensorFlow</span><span>LSTM</span><span>CNN</span><span>MFCC</span></div>
-          <div class="proj-links"><span class="note">IEEE Xplore link on request</span></div>
-        </div>
-      </article>
+        <div class="result warn"><b>&minus;16.87pp</b> transformer accuracy drop under stress, measured · regime-conditional Granger causality separating VIX as a regime signal from credit spreads within crises.</div>
+        <p class="stack">BiLSTM · Transformer · ARIMA-GARCH · VAR · Granger causality</p>
+        <p class="elink"><span class="priv">Report on request.</span></p>
+      </div>
+    </article>
 
-      <article class="proj reveal" data-cat="nlp research">
-        <div class="viz">
-          <div class="sheen"></div>
-          <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
-            <text x="50" y="44" class="tx f-l">EN · ES · HI</text>
-            <rect x="48" y="58" width="96" height="26" rx="8" class="f-h"/><rect x="48" y="92" width="96" height="26" rx="8" class="f-h"/><rect x="48" y="126" width="96" height="26" rx="8" class="f-h"/>
-            <path d="M160 100 L236 100" class="s-l nf" stroke-width="2" stroke-dasharray="4 4"/><path d="M226 92 L240 100 L226 108" class="s-l nf" stroke-width="2"/>
-            <text x="198" y="92" text-anchor="middle" class="tx f-l">detox</text>
-            <rect x="256" y="58" width="96" height="26" rx="8" class="f-a"/><rect x="256" y="92" width="96" height="26" rx="8" class="f-a"/><rect x="256" y="126" width="96" height="26" rx="8" class="f-a"/>
-          </svg>
-        </div>
-        <div class="pc">
-          <div class="pc-top"><span class="tag research">NLP</span><span class="proj-when">2025</span></div>
-          <h3>Poly-Detox — Multilingual Detoxification</h3>
-          <p class="one">Rewrites <b>toxic text into neutral form</b> while preserving meaning, across several languages — content-safety tooling.</p>
-          <div class="stk"><span>Transformers</span><span>Seq2Seq</span><span>Multilingual NLP</span><span>Content safety</span></div>
-          <div class="proj-links"><a data-c href="https://github.com/Govind2709/poly-detox-multilingual-detoxification" target="_blank" rel="noopener">View code ↗</a></div>
-        </div>
-      </article>
+    <!-- W-06 Astroverse -->
+    <article class="entry">
+      <div class="entry-meta">
+        <span class="eid">W-06</span>
+        <span class="tag prod">Shipped · Solo</span>
+        <span class="eyr">Live</span>
+      </div>
+      <div>
+        <h3>Shipped a full AI product, end to end, alone.</h3>
+        <p class="what">A live SaaS that generates personalised bilingual (English / Hindi) astrology reports on demand. Sole engineer across architecture, full-stack, AI integration and cloud deploy. Proof I can take a product from nothing to paying users without a team.</p>
+        <div class="result">Async worker queue · Claude report pipeline with bounded token budgets · server-verified Razorpay payments · bilingual XeLaTeX PDFs with correct Devanagari shaping · offline ephemeris engine cutting per-report API cost to near zero.</div>
+        <p class="stack">Next.js · React · TypeScript · Python worker · Supabase · GCP · Vercel</p>
+        <p class="elink"><a href="https://theastroverse.in" target="_blank" rel="noopener">theastroverse.in &nearr;</a></p>
+      </div>
+    </article>
 
-    </div>
+    <!-- W-07 Poly-Detox -->
+    <article class="entry">
+      <div class="entry-meta">
+        <span class="eid">W-07</span>
+        <span class="tag nlp">NLP · Safety</span>
+        <span class="eyr">2025</span>
+      </div>
+      <div>
+        <h3>Multilingual text detoxification with 0.36% trainable parameters.</h3>
+        <p class="what">Rewrites toxic text into neutral form while preserving meaning across English, Spanish and Hindi. Content-safety tooling built on mT5 with LoRA, showing meaningful <b>zero-shot cross-lingual transfer</b> from English-only training.</p>
+        <div class="result">mT5-base · LoRA (3.5M / 0.36% params) · zero-shot transfer to ES &amp; HI · evaluated across 5 experiments.</div>
+        <p class="stack">HF Transformers · PEFT / LoRA · Seq2Seq · multilingual NLP</p>
+        <p class="elink"><a href="https://github.com/Govind2709/poly-detox-multilingual-detoxification" target="_blank" rel="noopener">View code &nearr;</a></p>
+      </div>
+    </article>
   </div>
 </section>
 
-<section id="recognition">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Recognition</span><h2>Signals that I'm the real thing.</h2></div>
-    <div class="recog">
-      <div class="rcard reveal"><div class="r-h">IEEE Published</div><div class="r-s">First-author paper, 2023</div></div>
-      <div class="rcard reveal" data-d="1"><div class="r-h">Star Tester Award</div><div class="r-s">CSG International · 2025</div></div>
-      <div class="rcard reveal" data-d="2"><div class="r-h">Leap Trailblazer Award</div><div class="r-s">CSG International · 2024</div></div>
-      <div class="rcard reveal"><div class="r-h">Elected Subject Rep</div><div class="r-s">School of Informatics, Edinburgh</div></div>
-    </div>
-  </div>
-</section>
-
+<!-- EXPERIENCE -->
 <section id="experience">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Experience</span><h2>From release engineering to founding AI.</h2></div>
-    <div class="xp reveal">
-      <div class="xp-when">Dec 2025 — Present</div>
+    <div class="rec" style="margin-bottom:8px">
+      <div class="rec-meta"><span class="num">&sect; 02</span><br>Experience<br>release eng &rarr; AI</div>
       <div>
-        <h3>Founding AI Engineer</h3>
-        <div class="org">EquiRisk AI · UK insurtech (property risk for social-housing underwriters)</div>
+        <h2 class="sec-h2">From release engineering to founding AI.</h2>
+        <p class="sec-intro">The QA-automation years are not a detour. They are why my production AI actually stays in production.</p>
+      </div>
+    </div>
+
+    <div class="xp">
+      <div class="xp-meta">
+        <span class="eid">E-01</span>
+        <span class="tag prod">Current</span>
+        <span>Dec 2025 to now</span>
+        <span class="loc">London, UK</span>
+      </div>
+      <div>
+        <h3 class="company">EquiRisk</h3>
+        <div class="role">AI Engineer (sole AI hire) · UK insurtech, property risk for social-housing underwriters</div>
         <ul>
-          <li class="key">Worked directly with underwriters and compliance officers to translate domain and regulatory requirements into the technical spec for the LLM pipeline — owning the customer relationship, not just the code.</li>
+          <li class="key">Work directly with underwriters and compliance officers to translate domain and regulatory requirements into the LLM pipeline's technical spec. I own the customer relationship, not just the code.</li>
           <li>Built LLM pipelines (AWS Bedrock / Claude) parsing regulatory PDFs into 50+ structured risk fields, replacing manual review with automated RAG classification.</li>
-          <li>Designed adaptive ingestion normalising 8+ Excel formats with zero capital loss across <b>£5.8B+ insured value</b>.</li>
-          <li>Architected a microservice medallion platform (S3 → PostgreSQL → Gold) exposing REST APIs for real-time underwriter dashboards, enriching 30,000+ records.</li>
+          <li>Designed adaptive ingestion normalising 8+ Excel formats with <b>zero capital loss across £5.8B+ insured value</b>.</li>
+          <li>Architected a microservice medallion platform (S3 &rarr; PostgreSQL &rarr; Gold) exposing REST APIs for real-time underwriter dashboards, enriching 30,000+ records.</li>
         </ul>
       </div>
     </div>
-    <div class="xp reveal">
-      <div class="xp-when">Sep 2023 — Aug 2025</div>
+
+    <div class="xp">
+      <div class="xp-meta">
+        <span class="eid">E-02</span>
+        <span class="tag">2 years</span>
+        <span>Sep 2023 to Aug 2025</span>
+        <span class="loc">Bengaluru, IN</span>
+      </div>
       <div>
-        <h3>Software Engineer — Automation & Systems</h3>
-        <div class="org">CSG International · Bengaluru</div>
+        <h3 class="company">CSG International</h3>
+        <div class="role">Software Engineer · Automation &amp; QA Systems</div>
         <ul>
-          <li>Built automation frameworks in C# / .NET, accelerating release velocity 40% on a production billing platform serving enterprise telecom clients.</li>
-          <li>Automated regression pipelines over thousands of executions, cutting manual effort 85% — the validation discipline production ML depends on.</li>
-          <li>Mentored two junior engineers; migrated API infrastructure Postman → xUnit. Star Tester (2025), Leap Trailblazer (2024).</li>
+          <li>Built automation frameworks in C# / .NET, accelerating release velocity <b>40%</b> on a production billing platform serving enterprise telecom clients.</li>
+          <li>Automated regression pipelines over thousands of executions, cutting manual effort <b>85%</b>. That is the validation discipline production ML depends on.</li>
+          <li>Mentored two junior engineers; migrated API test infrastructure Postman &rarr; xUnit. Star Tester (2025), Leap Trailblazer (2024).</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section id="skills">
+<!-- TOOLKIT -->
+<section id="toolkit">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Toolkit</span><h2>Tooling I'd put in front of an interviewer.</h2><p>Grouped by depth — daily-driver tools through to coursework familiarity.</p></div>
-    <div class="skill-grid">
-      <div class="skill-col reveal"><h4>Core</h4><div class="chips"><span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>HF Transformers</span><span>scikit-learn</span><span>NumPy</span><span>Pandas</span><span>SQL</span><span>AWS Bedrock / S3 / Lambda</span></div></div>
-      <div class="skill-col t2 reveal" data-d="1"><h4>Applied</h4><div class="chips"><span>LangGraph</span><span>RAG</span><span>PEFT / LoRA</span><span>GRPO / RL</span><span>BERT / RoBERTa</span><span>Mech. interpretability</span><span>XGBoost</span><span>Time-series</span><span>Docker</span><span>FastAPI</span><span>CI/CD</span></div></div>
-      <div class="skill-col t3 reveal" data-d="2"><h4>Familiar</h4><div class="chips"><span>Spark</span><span>GNNs</span><span>BigQuery (coursework)</span><span>Plotly / Tableau</span><span>C# / .NET</span><span>TypeScript</span></div></div>
+    <div class="rec">
+      <div class="rec-meta"><span class="num">&sect; 03</span><br>Toolkit<br>grouped by depth</div>
+      <div>
+        <h2 class="sec-h2">What I'd put in front of an interviewer.</h2>
+        <div class="kit" style="margin-top:18px">
+          <div class="kit-row">
+            <div class="lab">Core</div>
+            <div class="vals">Python · PyTorch · TensorFlow · HF Transformers · scikit-learn · NumPy · Pandas · SQL · AWS (Bedrock / S3 / Lambda)</div>
+          </div>
+          <div class="kit-row">
+            <div class="lab">Applied</div>
+            <div class="vals">LangGraph · RAG · PEFT / LoRA · GRPO / RL · BERT / RoBERTa · mechanistic interpretability · FastAPI · Docker · CI/CD · time-series · XGBoost</div>
+          </div>
+          <div class="kit-row">
+            <div class="lab">Familiar</div>
+            <div class="vals">Spark · GNNs · BigQuery · Plotly / Tableau · C# / .NET · TypeScript</div>
+          </div>
+          <div class="kit-row">
+            <div class="lab">Recognition</div>
+            <div class="vals">IEEE first-author (2023) · Star Tester, CSG (2025) · Leap Trailblazer, CSG (2024) · Elected Subject Rep, School of Informatics, Edinburgh</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <span class="eyebrow" style="justify-content:center;">Available September 2026 · UK · no sponsorship</span>
-    <h2>An AI engineer who <span>ships, explains, and proves it.</span></h2>
-    <p>Seeking applied / client-facing AI Engineer roles — at frontier labs, fintech, or anywhere production AI meets real stakeholders. The fastest next step is my CV.</p>
-    <div class="cta-row">
-      <a class="btn primary" data-c href="Govind_Saraswat_CV.pdf" download>↓ Download CV</a>
-      <a class="btn" data-c href="mailto:saraswatgovind27@gmail.com">saraswatgovind27@gmail.com</a>
-      <a class="btn" data-c href="https://www.linkedin.com/in/govind-saraswat-7001841aa" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="rec">
+      <div class="rec-meta"><span class="num">&sect; 04</span><br>Contact<br>fastest next step</div>
+      <div>
+        <span class="kicker">Available September 2026 · UK · no sponsorship</span>
+        <h2 style="margin-top:14px">An AI engineer who <em>ships, explains, and proves it.</em></h2>
+        <p>I'm looking for applied or client-facing AI engineering roles: frontier labs, fintech, or anywhere production AI meets real stakeholders. The fastest read on my work is the CV.</p>
+        <div class="cta">
+          <a class="btn primary" href="Govind_Saraswat_CV.pdf" download>↓ Download CV</a>
+          <a class="btn" href="mailto:saraswatgovind27@gmail.com">saraswatgovind27@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/govind-saraswat-7001841aa" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/Govind2709" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<footer><div class="foot-inner"><span>© 2026 Govind Saraswat · Applied AI Engineer</span><span><a data-c href="https://github.com/Govind2709" target="_blank" rel="noopener">github.com/Govind2709</a></span></div></footer>
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 Govind Saraswat · Applied AI Engineer</span>
+    <span><a href="https://github.com/Govind2709" target="_blank" rel="noopener">github.com/Govind2709</a> · <a href="https://govind2709.github.io" target="_blank" rel="noopener">govind2709.github.io</a></span>
+  </div>
+</footer>
 
 <script>
-  const root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function cssvar(n){return getComputedStyle(root).getPropertyValue(n).trim()}
-  function rgb(hex){hex=hex.replace('#','');if(hex.length===3)hex=hex.split('').map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(hex.substr(i,2),16))}
+  // 1) hairline under nav on scroll
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>10)},{passive:true});
 
-  const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-  const moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
-  const btn=document.getElementById('themeBtn');
-  function setTheme(t){root.setAttribute('data-theme',t);btn.innerHTML=t==='light'?moon:sun}
-  setTheme('light');
-  btn.onclick=()=>setTheme(root.getAttribute('data-theme')==='light'?'dark':'light');
-
-  const nav=document.getElementById('nav'),prog=document.getElementById('prog');
-  addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>12);const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%'});
-
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-  const cur=document.getElementById('cursor'),dot=document.getElementById('dot');
-  let cx2=innerWidth/2,cy2=innerHeight/2,rx=cx2,ry=cy2;
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
-    addEventListener('pointermove',e=>{cx2=e.clientX;cy2=e.clientY;cur.style.opacity=1;dot.style.opacity=1;dot.style.left=cx2+'px';dot.style.top=cy2+'px'});
-    document.querySelectorAll('a,button,[data-c]').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
-    (function ring(){rx+=(cx2-rx)*.18;ry+=(cy2-ry)*.18;cur.style.left=rx+'px';cur.style.top=ry+'px';requestAnimationFrame(ring)})();
-  }
-
-  document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
-    document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-    const f=b.dataset.f;document.querySelectorAll('.proj').forEach(p=>p.classList.toggle('hide',!(f==='all'||p.dataset.cat.includes(f))));
-  });
-
-  const cv=document.getElementById('heat'),ctx=cv.getContext('2d');
-  let cols,rows,cell,t=0,patchX=-999,patchY=-999,patch=0,over=false;
-  function size(){const r=cv.parentElement.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cv._w=r.width;cv._h=r.height;cell=Math.max(15,Math.round(r.width/26));cols=Math.ceil(r.width/cell)+1;rows=Math.ceil(r.height/cell)+1}
-  function mix(a,b,k){return a.map((v,i)=>Math.round(v+(b[i]-v)*k))}
-  function draw(){
-    const COOL=rgb(cssvar('--accent')),WARM=rgb(cssvar('--hot')),BG=rgb(cssvar('--card-2'));
-    ctx.clearRect(0,0,cv._w,cv._h);
-    if(over)patch=Math.min(1,patch+0.08);else patch=Math.max(0,patch-0.035);
-    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-      let f=Math.sin(x*.5+t)*0.5+Math.sin(y*.62-t*.7)*0.3+Math.sin((x+y)*.34+t*1.25)*0.2;
-      const px=x*cell+cell/2,py=y*cell+cell/2,d2=(px-patchX)**2+(py-patchY)**2,sig=cell*2.6;
-      f+=patch*1.3*Math.exp(-d2/(2*sig*sig));f=Math.max(-1,Math.min(1,f));
-      const k=(f+1)/2,col=k<0.5?mix(BG,COOL,(0.5-k)*1.8):mix(BG,WARM,(k-0.5)*1.7),a=0.2+Math.abs(f)*0.5;
-      ctx.fillStyle='rgba('+col[0]+','+col[1]+','+col[2]+','+a+')';
-      ctx.fillRect(x*cell+1,y*cell+1,cell-2,cell-2);
+  // 2) build the dissertation heatmap (schematic: heads x layers)
+  (function(){
+    var svg=document.getElementById('heat-svg'); if(!svg||!svg.ownerSVGElement&&!document.createElementNS) {}
+    if(!svg) return;
+    var NS='http://www.w3.org/2000/svg';
+    var heads=12, layers=6, cs=18, gap=2, ox=4, oy=4;
+    var gw=ox+heads*(cs+gap), gh=oy+layers*(cs+gap)+14;
+    svg.setAttribute('viewBox','0 0 '+gw+' '+gh);
+    function lerp(a,b,t){a=a.replace('#','');b=b.replace('#','');var o=[];for(var i=0;i<3;i++){var av=parseInt(a.substr(i*2,2),16),bv=parseInt(b.substr(i*2,2),16);o.push(Math.round(av+(bv-av)*t));}return 'rgb('+o[0]+','+o[1]+','+o[2]+')';}
+    var hotX=8, hotY=3, idx=0;
+    for(var y=0;y<layers;y++){
+      for(var x=0;x<heads;x++){
+        var v=Math.sin(x*0.62+0.4)*0.5+Math.cos(y*0.85+0.2)*0.4+Math.sin((x+y)*0.4)*0.28;
+        var t=Math.min(1,Math.max(0,(v+1.18)/2.36));
+        var r=document.createElementNS(NS,'rect');
+        r.setAttribute('x',ox+x*(cs+gap)); r.setAttribute('y',oy+y*(cs+gap));
+        r.setAttribute('width',cs); r.setAttribute('height',cs);
+        r.setAttribute('rx','1.5'); r.setAttribute('class','cell');
+        r.setAttribute('fill', (x===hotX&&y===hotY) ? '#B6402A' : lerp('#DCD8CD','#0E4D49',t));
+        r.style.transitionDelay=(idx*16)+'ms'; idx++;
+        svg.appendChild(r);
+      }
     }
-  }
-  function pt(e){const r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;patchX=p.clientX-r.left;patchY=p.clientY-r.top;over=true}
-  cv.addEventListener('pointermove',pt);cv.addEventListener('pointerleave',()=>over=false);cv.addEventListener('touchmove',e=>pt(e),{passive:true});
-  function loop(){t+=0.011;draw();requestAnimationFrame(loop)}
-  size();draw();if(!reduce)loop();
+    var lab=document.createElementNS(NS,'text');
+    lab.setAttribute('x',ox); lab.setAttribute('y',gh-2);
+    lab.setAttribute('font-family','IBM Plex Mono, monospace'); lab.setAttribute('font-size','8'); lab.setAttribute('fill','#66645A');
+    lab.textContent='attention heads \u2192     layers \u2193';
+    svg.appendChild(lab);
+  })();
 
-  const gc=document.getElementById('grpoChart'),gx=gc.getContext('2d');
-  const bars=[{l:'Base',v:12,note:'0.5B zero-shot'},{l:'+SFT',v:32,note:'SFT on GSM8K'},{l:'+GRPO',v:45,note:'GRPO rewards'}];
-  let cw,chh,hover=-1,grow=0,growing=false;
-  function chartSize(){const r=gc.getBoundingClientRect();cw=r.width;chh=r.height;gc.width=cw*devicePixelRatio;gc.height=chh*devicePixelRatio;gx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
-  function drawChart(){
-    if(!cw)return;gx.clearRect(0,0,cw,chh);
-    const padL=34,padB=26,padT=18,padR=14,W=cw-padL-padR,H=chh-padT-padB,n=bars.length,bw=Math.min(80,W/n*0.56),gap=(W-bw*n)/(n+1);
-    const ink=rgb(cssvar('--ink')),faint=rgb(cssvar('--faint')),line=rgb(cssvar('--line')),COOL=rgb(cssvar('--accent')),WARM=rgb(cssvar('--hot'));
-    gx.strokeStyle='rgba('+line[0]+','+line[1]+','+line[2]+',1)';gx.lineWidth=1;
-    [0,25,50].forEach(g=>{const yy=padT+H-(g/50)*H;gx.beginPath();gx.moveTo(padL,yy);gx.lineTo(cw-padR,yy);gx.stroke();gx.fillStyle='rgba('+faint[0]+','+faint[1]+','+faint[2]+',1)';gx.font='9px "IBM Plex Mono"';gx.textAlign='right';gx.fillText(g+'%',padL-6,yy+3)});
-    bars.forEach((b,i)=>{const x=padL+gap+i*(bw+gap),h=(b.v/50)*H*grow,y=padT+H-h,c=mix(COOL,WARM,i/(n-1));
-      gx.fillStyle='rgba('+c[0]+','+c[1]+','+c[2]+','+(hover===i?1:.85)+')';
-      const rr=6;gx.beginPath();gx.moveTo(x,padT+H);gx.lineTo(x,y+rr);gx.arcTo(x,y,x+rr,y,rr);gx.lineTo(x+bw-rr,y);gx.arcTo(x+bw,y,x+bw,y+rr,rr);gx.lineTo(x+bw,padT+H);gx.closePath();gx.fill();
-      if(grow>0.85){gx.fillStyle='rgba('+ink[0]+','+ink[1]+','+ink[2]+',1)';gx.font='800 13px "Bricolage Grotesque"';gx.textAlign='center';gx.fillText(b.v+'%',x+bw/2,y-7)}
-      gx.fillStyle='rgba('+faint[0]+','+faint[1]+','+faint[2]+',1)';gx.font='9px "IBM Plex Mono"';gx.textAlign='center';gx.fillText(b.l,x+bw/2,padT+H+16);b._x=x;b._w=bw});
+  // 3) reveal marks once, on scroll into view (purposeful motion only)
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          var m=e.target;
+          var cells=m.querySelectorAll('.cell');
+          for(var i=0;i<cells.length;i++){ if(!cells[i].style.transitionDelay) cells[i].style.transitionDelay=(i*26)+'ms'; }
+          m.classList.add('in');
+          io.unobserve(m);
+        }
+      });
+    },{threshold:0.35});
+    document.querySelectorAll('.mark').forEach(function(el){io.observe(el)});
+  } else {
+    document.querySelectorAll('.mark').forEach(function(el){el.classList.add('in')});
   }
-  gc.addEventListener('pointermove',e=>{const r=gc.getBoundingClientRect(),mx=e.clientX-r.left;let h=-1;bars.forEach((b,i)=>{if(b._x&&mx>=b._x-6&&mx<=b._x+b._w+6)h=i});if(h!==hover){hover=h;drawChart()}});
-  gc.addEventListener('pointerleave',()=>{hover=-1;drawChart()});
-  function growLoop(){if(grow<1){grow=Math.min(1,grow+0.05);drawChart();requestAnimationFrame(growLoop)}else drawChart()}
-  const cIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!growing){growing=true;chartSize();reduce?(grow=1,drawChart()):growLoop();cIO.disconnect()}}),{threshold:.3});
-  cIO.observe(gc);
-
-  addEventListener('resize',()=>{size();draw();chartSize();drawChart()});
-  new MutationObserver(()=>{draw();drawChart()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 </script>
 </body>
 </html>
